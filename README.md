@@ -1,43 +1,45 @@
-# Frutiger Aero: tema para Spicetify
+# Frutiger Aero: a Spicetify theme
 
-Tema claro para o [Spicetify](https://spicetify.app) inspirado na estética **Frutiger Aero** (2005–2010): vidro branco no estilo Windows Vista / 7 Aero, brilhos glossy, bolhas, água e uma cidade ecofuturista no fundo. Destaques em ciano, aqua, turquesa e verde-esmeralda.
+A theme for [Spicetify](https://spicetify.app) inspired by the **Frutiger Aero** aesthetic (2005–2010): clear blue glass in the style of Windows Vista / 7 Aero, glossy highlights, and a wallpaper of blue sky, grass and water droplets. Accents in green.
 
-![Home com vidro branco, bolhas e lens flare nas capas](screenshots/home.jpg)
+![Home page](screenshots/home.jpg)
 
-![Tela de letra com o wallpaper aparecendo inteiro](screenshots/letra.jpg)
+![Lyrics screen with the full wallpaper showing through](screenshots/letra.jpg)
 
-## O que o tema faz
+## What the theme does
 
-**Visual**
-- Wallpaper ecofuturista na janela inteira, aparecendo entre os painéis e quase sem cobertura na área central
-- Painéis de **vidro branco** com reflexo glossy, bordas luminosas e sombras suaves
-- Texto azul-marinho com halo branco (como os títulos do Vista), legível sobre o céu e a grama
-- Menus, dicas e seleções no estilo **Windows 7** (destaque azul-claro brilhante)
-- Botões de play como **esferas de vidro** aqua; botões primários como pílulas glossy
-- Barra de progresso como um **tubo de vidro com água** correndo enquanto a música toca
-- **Lens flare em várias camadas** nas capas: estrela de raios, raio anamórfico, halo arco-íris e "fantasmas" coloridos. A luz varre a capa ao passar o mouse.
-- Letras brancas sobre o wallpaper, com brilho aqua na linha atual
-- Botões da janela (minimizar / maximizar / fechar) em vidro azul no estilo Vista
+**Visuals**
+- Wallpaper across the whole window, visible between the panels and almost uncovered in the main area
+- **Clear blue glass** panels with glossy reflections, bright borders and soft shadows
+- White text with a soft blue shadow, readable over both sky and grass
+- **Home / Search / Your Library** menu at the top of the sidebar, with the library in its own glass box below
+- Menus, tooltips and selections in translucent blue glass
+- Play buttons as **glass spheres**: green on pages, white in the player; primary buttons as glossy pills
+- Green progress and volume bars with a white knob
+- **Multi-layer lens flare** that sweeps across cover art on hover: starburst, anamorphic streak, rainbow halo and coloured "ghosts"
+- White lyrics over the wallpaper, with an aqua glow on the current line
+- Blue glass behind the window buttons (minimize / maximize / close)
 
-**Animações** (`theme.js`)
-- **Bolhas flutuando** pela janela, que **estouram em gotinhas** quando o mouse passa por cima
-- Bolhas iridescentes subindo atrás do vidro
-- Raios de sol, reflexos de lente, faixas "aurora" e brilhinhos piscando
-- Um peixinho dourado e uma borboleta aqua passeando de vez em quando
-- **Ondas de água** a cada clique
-- Orbe de play soltando ondas enquanto a música toca
+**Animations** (`theme.js`)
+- **Water ripples** on every click
 
-Tudo é animado só com `transform` e `opacity`, e pausa quando o Spotify está minimizado.
+The following are off by default. Set `DECORACAO` to `true` to turn them on:
+- **Floating bubbles** that drift around the window and **pop into droplets** when the mouse passes over them
+- Iridescent bubbles rising behind the glass
+- Sun rays, lens reflections, "aurora" bands and twinkling sparkles
+- A goldfish and an aqua butterfly that wander by now and then
 
-## Instalação
+Decorative animations pause while Spotify is minimized.
 
-Precisa do [Spicetify](https://spicetify.app/docs/getting-started) instalado.
+## Installation
 
-### Pelo Marketplace (mais fácil)
+Requires [Spicetify](https://spicetify.app/docs/getting-started).
 
-Abra o **Marketplace** no Spotify, vá na aba **Temas**, procure por **Frutiger Aero** e clique em **Instalar**.
+### From the Marketplace (easiest)
 
-### Manualmente, pelo terminal
+Open the **Marketplace** in Spotify, go to the **Themes** tab, search for **Frutiger Aero** and click **Install**.
+
+### Manually, from the terminal
 
 **Windows (PowerShell):**
 
@@ -55,48 +57,48 @@ spicetify config current_theme FrutigerAero color_scheme Branco inject_css 1 rep
 spicetify apply
 ```
 
-## Estrutura
+## Structure
 
-| Arquivo | Para que serve |
+| File | Purpose |
 |---|---|
-| `color.ini` | Paleta de cores (esquema `Branco`) |
-| `user.base.css` | O visual do tema. **Edite este.** |
-| `user.css` | Gerado a partir do `user.base.css`, com o wallpaper embutido. Não edite à mão. |
-| `theme.js` | Bolhas, lens flare animado, peixe, borboleta, ondas de clique |
-| `assets/wallpaper.jpg` | O wallpaper |
-| `gerar.ps1` | Gera o `user.css` |
+| `color.ini` | Colour palette (the `Branco` scheme) |
+| `user.base.css` | The theme's styling. **Edit this one.** |
+| `user.css` | Generated from `user.base.css`, with the wallpaper embedded. Do not edit by hand. |
+| `theme.js` | Sidebar menu, click ripples and the optional decorations (bubbles, fish, butterfly) |
+| `assets/wallpaper.jpg` | The wallpaper |
+| `gerar.ps1` | Generates `user.css` |
 
-O wallpaper fica embutido no `user.css` (em JPEG, base64) porque o Spicetify não copia a pasta `assets` para dentro do Spotify.
+The wallpaper is embedded in `user.css` (as a base64 JPEG) because Spicetify does not copy the `assets` folder into Spotify.
 
-## Personalizar
+## Customizing
 
-No início do `user.base.css`:
-- `--fa-vidro-centro`: quanto o vidro da área central cobre o wallpaper (0 = totalmente limpo)
+At the top of `user.base.css`:
+- `--fa-vidro-centro`: how much the main area's glass covers the wallpaper (0 = fully clear)
 
-Na seção "LETRAS" do `user.base.css`:
-- `--lyrics-color-background`: intensidade do véu azul atrás da letra
+In the "LETRAS" (lyrics) section of `user.base.css`:
+- `--lyrics-color-background`: strength of the blue veil behind the lyrics
 
-No início do `theme.js`:
-- `DECORACAO`: `true` liga raios de sol, bolhas, peixe e borboleta (desligado por padrão no visual de vidro cristal)
-- `BOLHAS_FRENTE` / `BOLHAS_FUNDO`: quantidade de bolhas
-- `ONDAS_NO_CLIQUE`: liga ou desliga as ondas de água no clique
-- `RESPEITAR_MENOS_MOVIMENTO`: `true` desliga as animações quando o Windows estiver com "Mostrar animações" desligado
+At the top of `theme.js`:
+- `DECORACAO`: `true` turns on the sun rays, bubbles, fish and butterfly (off by default)
+- `BOLHAS_FRENTE` / `BOLHAS_FUNDO`: number of bubbles in front of / behind the panels (only when `DECORACAO` is on)
+- `ONDAS_NO_CLIQUE`: turns the click ripples on or off
+- `RESPEITAR_MENOS_MOVIMENTO`: `true` disables the animations when "Show animations" is turned off in Windows
 
-Depois de editar o CSS ou trocar o wallpaper:
+After editing the CSS or replacing the wallpaper (keep it to about 750 KB so `user.css` stays light):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File gerar.ps1
 spicetify apply
 ```
 
-## Depois de uma atualização do Spotify
+## After a Spotify update
 
-Quando o Spotify se atualiza, o tema some. Normalmente basta rodar:
+When Spotify updates, the theme disappears. Usually all you need to run is:
 
 ```
 spicetify backup apply
 ```
 
-Se der erro de versão diferente do backup, reinstale o Spotify e rode o mesmo comando.
+If you get an error about the version not matching the backup, reinstall Spotify and run the same command again.
 
-Algumas regras usam classes internas do Spotify (feito para a versão 1.3.12). Se uma atualização mudar essas classes, o efeito correspondente pode sumir, mas o tema continua funcionando.
+Some rules rely on Spotify's internal class names (built for versions 1.3.12 to 1.3.14). If an update changes those names, the corresponding effect may disappear, but the rest of the theme keeps working.
