@@ -63,7 +63,7 @@ spicetify apply
 | `user.base.css` | O visual do tema. **Edite este.** |
 | `user.css` | Gerado a partir do `user.base.css`, com o wallpaper embutido. Não edite à mão. |
 | `theme.js` | Bolhas, lens flare animado, peixe, borboleta, ondas de clique |
-| `assets/frutiger1.png` | O wallpaper |
+| `assets/wallpaper.jpg` | O wallpaper |
 | `gerar.ps1` | Gera o `user.css` |
 
 O wallpaper fica embutido no `user.css` (em JPEG, base64) porque o Spicetify não copia a pasta `assets` para dentro do Spotify.
@@ -77,6 +77,7 @@ Na seção "LETRAS" do `user.base.css`:
 - `--lyrics-color-background`: intensidade do véu azul atrás da letra
 
 No início do `theme.js`:
+- `DECORACAO`: `true` liga raios de sol, bolhas, peixe e borboleta (desligado por padrão no visual de vidro cristal)
 - `BOLHAS_FRENTE` / `BOLHAS_FUNDO`: quantidade de bolhas
 - `ONDAS_NO_CLIQUE`: liga ou desliga as ondas de água no clique
 - `RESPEITAR_MENOS_MOVIMENTO`: `true` desliga as animações quando o Windows estiver com "Mostrar animações" desligado

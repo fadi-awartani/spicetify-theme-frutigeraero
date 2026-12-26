@@ -3,49 +3,57 @@
    Vidro branco (Windows 7 Aero), brilhos glossy, bolhas, água e luz.
 
    ESTE É O ARQUIVO PARA EDITAR. O user.css é gerado a partir dele pelo
-   gerar.ps1, que embute o wallpaper (assets/frutiger1.png) em base64.
+   gerar.ps1, que embute o wallpaper (assets/wallpaper.jpg) em base64.
    Depois de editar:  powershell -File gerar.ps1 ; spicetify apply
    ===================================================================== */
 
 :root {
-  --fa-marinho: #0a2a4a;
+  --fa-marinho: #ffffff;
   --fa-ciano: #00a6e0;
   --fa-aqua: #3fd8f2;
   --fa-turquesa: #1fcfae;
-  --fa-esmeralda: #0a9e63;
+  --fa-esmeralda: #7fe04b;
   --fa-limao: #8fdc4a;
 
   /* AJUSTE AQUI quanto o vidro da área central cobre o wallpaper (0 a 1) */
-  --fa-vidro-centro: 0.2;
-  --fa-blur-centro: blur(1.5px);
+  --fa-vidro-centro: 0.16;
+  --fa-blur-centro: blur(1px);
 
-  --fa-vidro: rgba(255, 255, 255, 0.55);
-  --fa-vidro-forte: rgba(255, 255, 255, 0.78);
-  --fa-blur: blur(16px) saturate(180%);
-  --fa-borda: 1px solid rgba(255, 255, 255, 0.85);
+  --fa-vidro: rgba(70, 145, 215, 0.3);
+  --fa-vidro-forte: rgba(60, 130, 200, 0.6);
+  --fa-blur: blur(9px) saturate(130%);
+  --fa-borda: 1px solid rgba(205, 236, 255, 0.6);
   --fa-borda-azul: 1px solid rgba(110, 190, 235, 0.55);
-  --fa-brilho-topo: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --fa-brilho-topo: inset 0 1px 0 rgba(255, 255, 255, 0.6);
   --fa-sombra: 0 10px 30px rgba(0, 60, 120, 0.22), 0 2px 6px rgba(0, 60, 120, 0.18);
 
-  /* texto escuro com halo branco (como os títulos do Vista sobre o vidro).
-     3 camadas: contorno firme + brilho médio + aura larga */
-  --fa-texto: #061d36;
-  --fa-texto-2: #1a4166;
-  --fa-halo: 0 0 2px #fff, 0 0 2px #fff, 0 0 6px rgba(255, 255, 255, 0.95), 0 0 14px rgba(255, 255, 255, 0.8);
-  --fa-halo-leve: 0 0 2px #fff, 0 0 5px rgba(255, 255, 255, 0.9), 0 0 10px rgba(255, 255, 255, 0.6);
+  /* texto branco com sombra azul suave, legível sobre céu e grama */
+  --fa-texto: #ffffff;
+  --fa-texto-2: #e4f2fd;
+  --fa-halo: 0 1px 2px rgba(0, 40, 100, 0.55), 0 0 10px rgba(0, 60, 130, 0.35);
+  --fa-halo-leve: 0 1px 2px rgba(0, 40, 100, 0.5);
 
   /* reflexo glossy: metade de cima mais clara, corte nítido no meio */
-  --fa-gloss: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.55) 49%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0.35) 100%);
+  --fa-gloss: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 49%, rgba(255, 255, 255, 0.02) 50%, rgba(190, 235, 255, 0.14) 100%);
   --fa-gloss-aqua: linear-gradient(180deg, #c9f6ff 0%, #7fe3f7 48%, #19bfe6 50%, #3fd8f2 85%, #a8f2ff 100%);
   --fa-grad-aqua: linear-gradient(90deg, var(--fa-ciano), var(--fa-aqua) 40%, var(--fa-turquesa) 70%, var(--fa-limao));
   /* destaque de seleção estilo Windows 7 */
-  --fa-sel: linear-gradient(180deg, rgba(235, 250, 255, 0.95) 0%, rgba(200, 238, 255, 0.9) 50%, rgba(170, 226, 252, 0.9) 51%, rgba(205, 240, 255, 0.95) 100%);
+  --fa-sel: linear-gradient(180deg, rgba(215, 240, 255, 0.42) 0%, rgba(150, 210, 250, 0.24) 50%, rgba(90, 170, 235, 0.22) 51%, rgba(160, 220, 255, 0.34) 100%);
 
   /* esfera glossy (botões de play) */
   --fa-esfera:
     radial-gradient(ellipse 68% 42% at 50% 20%, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.55) 55%, rgba(255, 255, 255, 0) 72%),
     radial-gradient(circle at 50% 115%, rgba(160, 255, 120, 0.95) 0%, rgba(160, 255, 120, 0) 55%),
     radial-gradient(circle at 50% 60%, #2fd8f5 0%, #10a9e0 55%, #0a6fb8 100%);
+
+  /* esferas do play da página (verde) e do player (branca) */
+  --fa-esfera-verde:
+    radial-gradient(ellipse 70% 42% at 50% 20%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.35) 60%, rgba(255, 255, 255, 0) 74%),
+    radial-gradient(circle at 50% 110%, rgba(215, 255, 150, 0.95) 0%, rgba(215, 255, 150, 0) 55%),
+    radial-gradient(circle at 50% 55%, #6fdc4a 0%, #38b636 60%, #1c8a2c 100%);
+  --fa-esfera-branca:
+    radial-gradient(ellipse 70% 42% at 50% 20%, #fff 0%, rgba(255, 255, 255, 0.6) 60%, rgba(255, 255, 255, 0) 74%),
+    radial-gradient(circle at 50% 60%, #f4faff 0%, #cfe2f2 60%, #9dbdd8 100%);
 
   --fa-raio: 14px;
 }
@@ -208,8 +216,8 @@
 .spotify__os--is-windows .Root__globalNav::before {
   /* cores finais: cada canal no máximo 120 */
   background:
-    linear-gradient(90deg, rgba(90, 120, 120, 0.9) 0, rgba(90, 120, 120, 0) 2px),
-    linear-gradient(180deg, rgb(78, 118, 120) 0%, rgb(44, 104, 120) 47%, rgb(10, 60, 112) 50%, rgb(14, 74, 116) 80%, rgb(30, 98, 120) 100%);
+    linear-gradient(90deg, rgba(100, 118, 120, 0.6) 0, rgba(100, 118, 120, 0) 1px),
+    linear-gradient(180deg, rgb(74, 100, 120) 0%, rgb(48, 86, 120) 47%, rgb(32, 72, 116) 50%, rgb(40, 82, 120) 100%);
 }
 .spotify__os--is-windows .Root__globalNav::after {
   -webkit-backdrop-filter: brightness(2.12);
@@ -1357,3 +1365,499 @@ body.fa-sem-movimento .view-homeShortcutsGrid-imageWrapper::after {
   animation: none !important;
 }
 
+/* =====================================================================
+   VIDRO CRISTAL
+   Painéis de vidro azul transparente, texto branco, play verde glossy e
+   player azul-petróleo. Fica no fim do arquivo para valer sobre as regras
+   do tema branco acima.
+   ===================================================================== */
+
+/* ---------- painéis ---------- */
+.Root__nav-bar,
+.Root__right-sidebar,
+.Root__main-view {
+  border: 1px solid rgba(205, 236, 255, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 0 14px rgba(190, 230, 255, 0.28),
+    0 0 8px rgba(170, 220, 255, 0.25),
+    0 6px 20px rgba(0, 35, 90, 0.25);
+}
+.Root__nav-bar,
+.Root__right-sidebar {
+  background-color: rgba(120, 190, 240, 0.32) !important;
+  background-image: linear-gradient(180deg, rgba(215, 240, 255, 0.28) 0, rgba(170, 220, 250, 0.12) 160px, rgba(120, 190, 235, 0.06) 100%) !important;
+}
+.Root__main-view {
+  background-color: rgba(40, 120, 205, var(--fa-vidro-centro)) !important;
+  background-image: linear-gradient(180deg, rgba(190, 228, 255, 0.2) 0, rgba(150, 210, 255, 0.04) 200px, rgba(150, 210, 255, 0) 100%) !important;
+}
+.Root__nav-bar::after {
+  content: none;
+}
+
+/* ---------- menu Início / Buscar / Biblioteca (criado pelo theme.js) ---------- */
+#fa-menu {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 2px;
+  padding: 8px 8px 0;
+  container-type: inline-size;
+}
+#fa-menu button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: start;
+  text-shadow: var(--fa-halo-leve);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+#fa-menu button:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+#fa-menu button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+#fa-menu button.fa-ativo {
+  background-image: var(--fa-sel);
+  border-color: rgba(220, 242, 255, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 2px 8px rgba(0, 40, 100, 0.25);
+}
+#fa-menu svg {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 1px 2px rgba(0, 40, 100, 0.5));
+}
+/* biblioteca recolhida: só os ícones */
+@container (width < 130px) {
+  #fa-menu button { justify-content: center; padding: 0; }
+  #fa-menu span { display: none; }
+}
+/* a biblioteca vira uma caixa de vidro dentro do painel */
+body.fa-menu-ok .main-yourLibraryX-entryPoints {
+  width: auto;
+  margin: 0 6px 6px;
+  border: 1px solid rgba(205, 236, 255, 0.35);
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+body.fa-menu-ok .main-yourLibraryX-header {
+  padding: 10px 10px 8px;
+}
+/* o título "Sua Biblioteca" já está no menu: aqui vira "Playlists"
+   (só o visual, leitores de tela continuam lendo o original) */
+body.fa-menu-ok .main-yourLibraryX-collapseButton > h1:first-child {
+  font-size: 0 !important;
+}
+body.fa-menu-ok .main-yourLibraryX-collapseButton > h1:first-child::after {
+  content: "Playlists";
+  font-size: 15px;
+}
+/* o botão Início da barra de cima sai: ele está no menu */
+body.fa-menu-ok .Root__globalNav .main-globalNav-navLink[data-fa-inicio] {
+  display: none;
+}
+
+.Root__nav-bar .main-yourLibraryX-header {
+  border-bottom: 1px solid rgba(205, 236, 255, 0.35);
+  box-shadow: none;
+}
+.Root__nav-bar .main-yourLibraryX-header svg {
+  color: #fff;
+  filter: drop-shadow(0 1px 2px rgba(0, 40, 100, 0.5));
+}
+.main-yourLibraryX-listItem:hover {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(205, 236, 255, 0.4);
+}
+.main-yourLibraryX-listItem[aria-selected="true"] {
+  border-color: rgba(220, 242, 255, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* ---------- barra de cima ---------- */
+.main-globalNav-historyButtons::before {
+  content: "Spotify";
+  display: flex;
+  align-items: center;
+  height: 32px;
+  margin-inline-end: 10px;
+  padding-inline-start: 40px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-shadow: var(--fa-halo-leve);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23b4f78e'/%3E%3Cstop offset='.5' stop-color='%2353d64a'/%3E%3Cstop offset='1' stop-color='%231fae3c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='15.5' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%23082c14' stroke-linecap='round'%3E%3Cpath d='M7 11.6Q16.500 8.600 25.500 13.200' stroke-width='3'/%3E%3Cpath d='M8 16.600Q16 14.200 23.600 18' stroke-width='2.500'/%3E%3Cpath d='M8.800 21.200Q15.500 19.300 21.800 22.500' stroke-width='2.100'/%3E%3C/g%3E%3C/svg%3E") 0 50% / 32px 32px no-repeat;
+}
+.main-globalNav-historyButtons button,
+.main-globalNav-navLink,
+.main-topBar-button {
+  color: #fff !important;
+  background-color: rgba(90, 165, 230, 0.35) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0.02) 51%, rgba(190, 235, 255, 0.22) 100%) !important;
+  border: 1px solid rgba(220, 242, 255, 0.6) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 2px 6px rgba(0, 40, 100, 0.25);
+}
+.main-globalNav-historyButtons button {
+  border-radius: 50% !important;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.main-globalNav-historyButtons button:disabled {
+  opacity: 0.6;
+}
+.main-globalNav-historyButtons button:hover,
+.main-globalNav-navLink:hover,
+.main-topBar-button:hover {
+  color: #fff !important;
+  background-color: rgba(130, 195, 245, 0.5) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 0 12px rgba(190, 235, 255, 0.6);
+}
+
+/* busca alinhada ao painel central, como na barra de referência
+   (--fa-busca-x é medido pelo theme.js) */
+body.fa-menu-ok .Root__globalNav:not(.swoq8h_oER0f7W3oblBE) > .main-globalNav-searchSection {
+  justify-content: flex-start;
+  padding-inline-start: var(--fa-busca-x, 390px);
+}
+body.fa-menu-ok .Root__globalNav:not(.swoq8h_oER0f7W3oblBE) .main-globalNav-searchContainer {
+  max-width: 500px;
+}
+.main-globalNav-searchInputContainer input,
+.x-filterBox-filterInput,
+.x-searchInput-searchInputInput,
+input[data-testid="search-modal-input"] {
+  color: #fff !important;
+  background-color: rgba(80, 155, 225, 0.32) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.08) 50%, rgba(255, 255, 255, 0) 51%, rgba(190, 235, 255, 0.16) 100%) !important;
+  border: 1px solid rgba(220, 242, 255, 0.6) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 8px rgba(0, 40, 100, 0.2);
+}
+.main-globalNav-searchInputContainer input:focus,
+.x-filterBox-filterInput:focus,
+.x-searchInput-searchInputInput:focus,
+input[data-testid="search-modal-input"]:focus {
+  border-color: #fff !important;
+  background-color: rgba(40, 110, 185, 0.55) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 0 3px rgba(190, 235, 255, 0.35) !important;
+}
+.main-globalNav-searchInputContainer input::placeholder,
+.x-filterBox-filterInput::placeholder {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* ---------- página de álbum / playlist ---------- */
+.main-entityHeader-title,
+.main-entityHeader-title h1 {
+  text-shadow: 0 2px 4px rgba(0, 40, 100, 0.4), 0 0 18px rgba(0, 60, 130, 0.35) !important;
+}
+.main-entityHeader-image {
+  border: 1px solid rgba(225, 244, 255, 0.85);
+  box-shadow: 0 0 0 3px rgba(190, 228, 255, 0.3), 0 8px 24px rgba(0, 30, 80, 0.45);
+  -webkit-box-reflect: unset;
+}
+.main-topBar-background {
+  background-color: rgba(35, 105, 180, 0.7) !important;
+  border-bottom: 1px solid rgba(205, 236, 255, 0.5);
+}
+
+/* botões ao lado do play: discos de vidro */
+.main-actionBar-ActionBarRowActions > button,
+.main-actionBar-ActionBarRowActions > div > button,
+.main-actionBar-ActionBarRow > button:not(.main-playButton-PlayButton *) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 !important;
+  color: #fff !important;
+  border: 1px solid rgba(220, 242, 255, 0.55) !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0.03) 51%, rgba(190, 235, 255, 0.25) 100%) rgba(80, 155, 225, 0.35) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 3px 10px rgba(0, 40, 100, 0.3);
+}
+
+/* play grande: esfera verde, ícone escuro */
+.main-playButton-PlayButton > button > span,
+button[data-testid="play-button"] > span {
+  background: var(--fa-esfera-verde) !important;
+  color: #06230f !important;
+  border: 1px solid rgba(235, 255, 225, 0.85);
+  box-shadow: 0 0 0 2px rgba(200, 245, 200, 0.35), 0 4px 14px rgba(0, 50, 40, 0.45), inset 0 -3px 8px rgba(0, 80, 30, 0.4) !important;
+}
+.main-playButton-PlayButton > button > span svg,
+button[data-testid="play-button"] > span svg {
+  filter: none;
+}
+.main-playButton-PlayButton > button:hover > span,
+button[data-testid="play-button"]:hover > span {
+  box-shadow: 0 0 0 2px rgba(220, 255, 215, 0.55), 0 0 22px rgba(150, 245, 120, 0.8), inset 0 -3px 8px rgba(0, 80, 30, 0.4) !important;
+}
+
+/* ---------- lista de músicas ---------- */
+.main-trackList-trackList {
+  background-color: rgba(30, 105, 180, 0.12);
+  background-image: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 1px solid rgba(205, 236, 255, 0.28);
+  border-radius: 10px;
+  box-shadow: none;
+}
+.main-trackList-trackListHeader {
+  background-color: rgba(70, 145, 215, 0.4) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.02)) !important;
+  border-radius: 10px 10px 0 0;
+  border-bottom: 1px solid rgba(205, 236, 255, 0.45);
+  /* o Spotify faz o cabeçalho vazar para os lados; aqui ele fica na caixa */
+  margin-inline: 0;
+  padding-inline: 0;
+}
+.main-trackList-trackListRow:hover {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(205, 236, 255, 0.35);
+}
+.main-trackList-trackListRow[aria-selected="true"],
+.main-trackList-trackListRow.Q_VN_DjnfmJnnbShT4rU {
+  background-image: var(--fa-sel) !important;
+  border-color: rgba(220, 242, 255, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* ---------- cartões, atalhos e chips ---------- */
+.main-card-card {
+  background-color: rgba(60, 140, 215, 0.24) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.05) 45%, rgba(190, 235, 255, 0.1) 100%) !important;
+  border: 1px solid rgba(205, 236, 255, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 12px rgba(0, 40, 100, 0.2);
+}
+.main-card-card:hover {
+  background-color: rgba(110, 180, 240, 0.4) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 8px 20px rgba(0, 40, 100, 0.3);
+}
+.view-homeShortcutsGrid-shortcut {
+  background-color: rgba(60, 140, 215, 0.35) !important;
+  border: 1px solid rgba(205, 236, 255, 0.5);
+  border-radius: 10px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 3px 8px rgba(0, 40, 100, 0.2);
+}
+.view-homeShortcutsGrid-shortcut:hover {
+  background-color: rgba(110, 180, 240, 0.5) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 0 12px rgba(190, 235, 255, 0.5);
+}
+.main-home-filterChipsContainer button,
+.main-home-filterChipsSection button,
+.search-searchCategory-contentArea [role="checkbox"] {
+  border-color: rgba(220, 242, 255, 0.55) !important;
+}
+.main-home-filterChipsSection {
+  background-color: rgba(35, 105, 180, 0.7) !important;
+  border-bottom: 1px solid rgba(205, 236, 255, 0.5);
+}
+.Root__main-view,
+.Root__main-view [data-shelf],
+.Root__main-view [data-shelf=carousel][data-shelf-notatedge] {
+  --carousel-start-chevron-gradient: rgba(30, 95, 170, 0.6) !important;
+  --carousel-end-chevron-gradient: rgba(30, 95, 170, 0.6) !important;
+}
+/* reflexos de lente sobre as capas: só no hover */
+.main-card-imageContainer::before,
+.main-card-imageContainer::after,
+.main-entityHeader-imageContainer::before,
+.main-entityHeader-imageContainer::after,
+.view-homeShortcutsGrid-imageWrapper::before,
+.view-homeShortcutsGrid-imageWrapper::after,
+.main-nowPlayingWidget-coverArt::before,
+.main-nowPlayingWidget-coverArt::after,
+.main-nowPlayingView-coverArtContainer::before,
+.main-nowPlayingView-coverArtContainer::after {
+  opacity: 0;
+  animation: none;
+}
+
+/* ---------- player ---------- */
+.Root__now-playing-bar {
+  background-color: rgba(8, 62, 104, 0.72) !important;
+  background-image:
+    linear-gradient(180deg, rgba(170, 225, 255, 0.34) 0%, rgba(110, 190, 225, 0.12) 46%, rgba(0, 40, 70, 0.12) 50%, rgba(40, 150, 150, 0.22) 100%),
+    linear-gradient(90deg, rgba(20, 125, 120, 0.35) 0%, rgba(20, 100, 170, 0.12) 50%, rgba(20, 125, 120, 0.35) 100%) !important;
+  border-top: 1px solid rgba(190, 235, 255, 0.75);
+  box-shadow: 0 -4px 18px rgba(0, 40, 90, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.Root__now-playing-bar::before {
+  opacity: 0.6;
+}
+.Root__now-playing-bar::after {
+  content: none;
+}
+.main-nowPlayingBar-left img {
+  border-color: rgba(225, 244, 255, 0.8);
+  box-shadow: 0 2px 8px rgba(0, 25, 60, 0.5);
+}
+.player-controls__buttons button:not([data-testid="control-button-playpause"]):hover {
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  background-image: none !important;
+  box-shadow: inset 0 0 0 1px rgba(220, 242, 255, 0.5);
+}
+/* play/pause: esfera branca de vidro com ícone escuro */
+.player-controls__buttons button[data-testid="control-button-playpause"] {
+  background: var(--fa-esfera-branca) !important;
+  color: #0b2f55 !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 0 0 2px rgba(200, 235, 255, 0.35), 0 3px 10px rgba(0, 25, 60, 0.5), inset 0 -3px 6px rgba(70, 120, 170, 0.4) !important;
+}
+.player-controls__buttons button[data-testid="control-button-playpause"] > *:not(svg) {
+  color: #0b2f55 !important;
+}
+.player-controls__buttons button[data-testid="control-button-playpause"] svg {
+  filter: none;
+}
+.player-controls__buttons button[data-testid="control-button-playpause"]:hover {
+  box-shadow: 0 0 0 2px rgba(220, 242, 255, 0.6), 0 0 18px rgba(200, 240, 255, 0.8), inset 0 -3px 6px rgba(70, 120, 170, 0.4) !important;
+}
+body.fa-tocando .player-controls__buttons button[data-testid="control-button-playpause"]::before,
+body.fa-tocando .player-controls__buttons button[data-testid="control-button-playpause"]::after {
+  animation: none;
+}
+
+/* progresso e volume: trilho claro, preenchimento verde, botão branco */
+.playback-bar .progress-bar,
+.main-nowPlayingBar-volumeBar .progress-bar,
+.volume-bar .progress-bar {
+  --fg-color: #7fe04b !important;
+  --bg-color: rgba(200, 228, 245, 0.4) !important;
+}
+.x-progressBar-progressBarBg {
+  background-color: rgba(200, 228, 245, 0.4) !important;
+  background-image: none !important;
+  border: 0;
+  box-shadow: inset 0 1px 2px rgba(0, 25, 60, 0.45);
+}
+.x-progressBar-fillColor,
+body.fa-tocando .playback-bar .x-progressBar-fillColor {
+  background: linear-gradient(180deg, #c8f79a 0%, #7fe04b 50%, #4fc02c 100%) !important;
+  box-shadow: 0 0 6px rgba(127, 224, 75, 0.6);
+  animation: none;
+}
+.progress-bar__slider {
+  display: block;
+  background: radial-gradient(circle at 40% 30%, #fff 0%, #f2f9ff 50%, #bcd6ea 100%) !important;
+  box-shadow: 0 1px 4px rgba(0, 25, 60, 0.6) !important;
+}
+
+/* ---------- painel direito ---------- */
+.Root__right-sidebar {
+  --background-elevated-base: rgba(60, 140, 215, 0.35);
+  --background-base: transparent;
+}
+.Root__right-sidebar [data-npv-root] {
+  background-color: transparent !important;
+}
+.Root__right-sidebar [data-npv-root]::after {
+  box-shadow: none !important;
+}
+.Root__right-sidebar .main-nowPlayingView-section {
+  background-color: rgba(60, 140, 215, 0.3) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.04) 60%) !important;
+  border: 1px solid rgba(205, 236, 255, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 3px 10px rgba(0, 40, 100, 0.2);
+}
+.Root__right-sidebar .main-nowPlayingView-coverArtContainer img {
+  border: 1px solid rgba(225, 244, 255, 0.85);
+  box-shadow: 0 8px 22px rgba(0, 30, 80, 0.4);
+}
+/* vídeo do Canvas: o Spotify põe degradês pretos por cima; viram azul e o
+   vídeo se dissolve no vidro embaixo.
+   (classes internas do Spotify 1.3.14) */
+.Root__right-sidebar .main-nowPlayingView-canvasVisualEnhancement {
+  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+}
+.Root__right-sidebar .QIBjBaN3C9pj9bsrHAPv {
+  background: linear-gradient(180deg, transparent 0 var(--npv-canvas-bottom-scrim-clear-end), rgba(20, 80, 145, 0.6) var(--npv-canvas-bottom-scrim-mid-stop), rgba(30, 100, 170, 0.8) var(--npv-canvas-bottom-scrim-solid-stop)) !important;
+}
+.Root__right-sidebar .EDgXuV5wMChY7CX03Q8Z {
+  background: linear-gradient(180deg, rgba(20, 80, 145, 0.45) 0%, rgba(20, 80, 145, 0.15) 30% 70%, rgba(30, 100, 170, 0.6) 95%) !important;
+}
+.Root__right-sidebar [style*="--lyrics-color"],
+.Root__right-sidebar [style*="--lyrics-color"] * {
+  --lyrics-color-active: #ffffff !important;
+  --lyrics-color-passed: rgba(255, 255, 255, 0.9) !important;
+  --lyrics-color-inactive: rgba(255, 255, 255, 0.75) !important;
+  --lyrics-color-messaging: #e6f8ff !important;
+}
+.Root__right-sidebar [style*="--lyrics-color"] *,
+.Root__right-sidebar .lyrics-lyricsContent-text,
+.main-nowPlayingView-aboutArtist .encore-text,
+.main-nowPlayingView-aboutArtist span,
+.main-nowPlayingView-aboutArtist p,
+.main-nowPlayingView-aboutArtist h2,
+.main-nowPlayingView-aboutArtist h3 {
+  text-shadow: var(--fa-halo-leve) !important;
+}
+
+/* ---------- menus, dicas e janelas ---------- */
+.main-contextMenu-menu {
+  background-color: rgba(28, 92, 158, 0.86) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0, rgba(255, 255, 255, 0.03) 100%) !important;
+  border: 1px solid rgba(205, 236, 255, 0.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 12px 32px rgba(0, 30, 80, 0.45) !important;
+}
+.main-contextMenu-menuItemButton:hover,
+.main-contextMenu-menuItemButton:focus,
+.main-contextMenu-menuItemButton:not([aria-disabled="true"]):hover {
+  border-color: rgba(220, 242, 255, 0.5) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.main-contextMenu-menuItemButton[aria-disabled="true"],
+.main-contextMenu-menuItemButton[aria-disabled="true"]:hover {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+.main-contextMenu-menuItemButton[role="menuitemradio"][aria-checked="true"] {
+  color: #a6f27a !important;
+}
+.main-contextMenu-tippy {
+  --generic-tooltip-background-color: #1c5c9e !important;
+  background-image: linear-gradient(180deg, #3b86cb, #1c5c9e) !important;
+  border-color: rgba(205, 236, 255, 0.6);
+}
+.main-yourLibraryX-libraryItemContainer .os-scrollbar-handle[data-group-by]::after {
+  --generic-tooltip-background-color: #1c5c9e !important;
+}
+.GenericModal__overlay {
+  background-color: rgba(10, 50, 100, 0.45) !important;
+}
+
+/* ---------- barra de rolagem ---------- */
+::-webkit-scrollbar-thumb,
+.os-scrollbar-handle {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(205, 232, 250, 0.7) 60%, rgba(170, 212, 240, 0.7)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 4px rgba(0, 40, 100, 0.35);
+}
+::selection {
+  background: rgba(127, 224, 75, 0.55);
+  color: #fff;
+}

@@ -16,6 +16,9 @@
   try {
 
   /* ===== AJUSTES ===== */
+  // false = visual limpo, só o wallpaper. true = liga raios de sol, bolhas,
+  // aurora, brilhinhos, peixe e borboleta.
+  const DECORACAO = false;
   const BOLHAS_FUNDO = 22;   // bolhas atrás dos painéis
   const BOLHAS_FRENTE = 12;  // bolhas flutuando pela janela (estouram no mouse)
   const ONDAS_NO_CLIQUE = true;
@@ -82,6 +85,89 @@
     document.body.classList.toggle("fa-pausado", document.hidden);
   });
 
+  /* ========== menu Início / Buscar / Biblioteca no topo da barra lateral ==========
+     O Spotify recria a barra às vezes, então o menu é recolocado quando some. */
+  protegido("menu lateral", () => {
+    const CAMINHOS = {
+      inicio: '<path d="M12.6 2.2a1 1 0 0 0-1.2 0l-8.5 6.500A1 1 0 0 0 2.500 9.500V21a1 1 0 0 0 1 1H9.500v-7h5v7h6a1 1 0 0 0 1-1V9.500a1 1 0 0 0-.400-.800z" fill="currentColor"/>',
+      buscar: '<g fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="7.500"/><path d="M16 16l5.500 5.500"/></g>',
+      biblioteca: '<g fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M4 3v18M10 3v18M16 3.500h4.500v17H16z" stroke-linejoin="round"/></g>',
+    };
+    const historico = () => window.Spicetify && Spicetify.Platform && Spicetify.Platform.History;
+    const irPara = (rota) => { const h = historico(); if (h) h.push(rota); };
+    const menu = document.createElement("div");
+    menu.id = "fa-menu";
+    const botoes = {};
+    const item = (id, rotulo, acao) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", rotulo);
+      const desenho = new DOMParser().parseFromString(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">' + CAMINHOS[id] + "</svg>", "image/svg+xml");
+      b.appendChild(document.importNode(desenho.documentElement, true));
+      const s = document.createElement("span");
+      s.textContent = rotulo;
+      b.appendChild(s);
+      b.addEventListener("click", () => protegido("menu " + id, acao));
+      menu.appendChild(b);
+      botoes[id] = b;
+    };
+    item("inicio", "Home", () => irPara("/"));
+    item("buscar", "Search", () => {
+      irPara("/search");
+      const campo = document.querySelector(".main-globalNav-searchInputContainer input");
+      if (campo) campo.focus();
+    });
+    // abre / fecha a biblioteca em tela cheia (último botão do cabeçalho dela)
+    item("biblioteca", "Your Library", () => {
+      const bs = document.querySelectorAll(".main-yourLibraryX-headerContent button");
+      if (bs.length) bs[bs.length - 1].click();
+    });
+
+    function marcarAtivo(local) {
+      const rota = (local && local.pathname) || "";
+      botoes.inicio.classList.toggle("fa-ativo", rota === "/" || rota === "/home");
+      botoes.buscar.classList.toggle("fa-ativo", rota.indexOf("/search") === 0);
+    }
+    (function ligarHistorico() {
+      const h = historico();
+      if (!h) { setTimeout(ligarHistorico, 500); return; }
+      marcarAtivo(h.location);
+      h.listen((l) => marcarAtivo(l && l.location ? l.location : l));
+    })();
+
+    // alinha a busca à borda esquerda do painel central
+    function alinharBusca() {
+      const barra = document.querySelector(".Root__globalNav");
+      const centro = document.querySelector(".Root__main-view");
+      const hist = document.querySelector(".main-globalNav-historyButtonsContainer");
+      if (!barra || !centro || !hist) return;
+      const x0 = barra.getBoundingClientRect().left;
+      const x = Math.max(centro.getBoundingClientRect().left, hist.getBoundingClientRect().right + 8) - x0;
+      document.documentElement.style.setProperty("--fa-busca-x", Math.round(x) + "px");
+    }
+    const medidor = new ResizeObserver(alinharBusca);
+    let observado = null;
+
+    function colocar() {
+      const nav = document.querySelector(".Root__nav-bar .main-navBar-mainNav");
+      if (nav && menu.parentNode !== nav) nav.prepend(menu);
+      document.body.classList.toggle("fa-menu-ok", !!nav);
+      const casa = document.querySelector(".Root__globalNav .main-globalNav-searchContainer .main-globalNav-navLink");
+      if (casa && !casa.hasAttribute("data-fa-inicio")) casa.setAttribute("data-fa-inicio", "");
+      const barra = document.querySelector(".Root__nav-bar");
+      if (barra && barra !== observado) {
+        medidor.disconnect();
+        medidor.observe(barra);
+        medidor.observe(raiz);
+        observado = barra;
+      }
+    }
+    colocar();
+    alinharBusca();
+    setInterval(colocar, 1000);
+  });
+
   if (semMovimento) {
     document.body.classList.add("fa-sem-movimento");
     return;
@@ -92,6 +178,7 @@
   raiz.prepend(fundo);
   fundo.id = "fa-fundo";
 
+  if (DECORACAO) {
   // sol e reflexos de lente (o sol do wallpaper fica no canto superior esquerdo)
   el("fa-sol", fundo);
   [
@@ -200,12 +287,14 @@
     setTimeout(borboleta, rnd(30000, 55000));
   }, 8000);
 
+  }
+
   /* ========== camada da frente ========== */
   const frente = el("");
   frente.id = "fa-frente";
   document.body.appendChild(frente);
 
-  protegido("bolhas flutuantes", () => {
+  if (DECORACAO) protegido("bolhas flutuantes", () => {
 
   /* bolhas que flutuam pela janela inteira: deriva lenta, ondulação,
      leve subida e rebote suave nas bordas. Estouram com o mouse. */
