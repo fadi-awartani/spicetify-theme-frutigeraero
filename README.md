@@ -2,9 +2,7 @@
 
 A theme for [Spicetify](https://spicetify.app) inspired by the **Frutiger Aero** aesthetic (2005–2010): clear blue glass in the style of Windows Vista / 7 Aero, glossy highlights, and a wallpaper of blue sky, grass and water droplets. Accents in green.
 
-![Home page](screenshots/home.jpg)
-
-![Lyrics screen with the full wallpaper showing through](screenshots/letra.jpg)
+![Liked Songs page with blue glass panels over a sky and grass wallpaper](screenshots/liked-songs.webp)
 
 ## What the theme does
 
